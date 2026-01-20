@@ -26,8 +26,6 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        // Statik dosyaların HEPSİNE izin ver (images, js, css, webjars vb.)
-                        // Bu satır sonsuz döngüyü kırmak için kritiktir:
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**", "/error").permitAll()
                         .requestMatchers("/login", "/register").permitAll()
                         .requestMatchers("/notes/**").hasRole("USER") // Sadece USER rolü olanlar girebilir
