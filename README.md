@@ -1,6 +1,7 @@
 Lab 10 – HTTP Implementation with Spring Boot
 
-This project was created for Lab 10 Hometask to demonstrate how HTTP works in a backend application using Java and Spring Boot.
+This project was created for Lab 10 Hometask to demonstrate how HTTP works in a backend application using Java and
+Spring Boot.
 
 Project Overview
 
@@ -17,17 +18,17 @@ Models represent database entities
 
 Project Structure
 src/main/java/com/example/demo
- ├─ Application.java        // Application entry point
- ├─ controller/             // HTTP request handlers
- │   └─ UserController.java
- ├─ service/                // Business logic
- │   └─ UserService.java
- ├─ repository/             // Database access layer
- │   └─ UserRepository.java
- └─ model/                  // Domain models
-     ├─ User.java
-     └─ dto/
-         └─ CreateUserRequest.java
+├─ Application.java 
+├─ controller/ 
+│ └─ UserController.java
+├─ service/ 
+│ └─ UserService.java
+├─ repository/ 
+│ └─ UserRepository.java
+└─ model/ 
+├─ User.java
+└─ dto/
+  └─ CreateUserRequest.java
 How It Works
 
 A client sends an HTTP request (e.g. GET or POST).

@@ -6,29 +6,35 @@ import com.example.demo.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/users")
 public class UserController {
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
 
-    // Basit GET endpoint
-    @GetMapping("/hello")
-    public String hello() {
-        return "Hello, user!";
+    @Autowired
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
-    // Kullanıcı oluşturma endpoint
-    @PostMapping("/users")
+    // Kullanıcı oluşturma (REST)
+    @PostMapping
     public User createUser(@RequestBody CreateUserRequest req) {
         return userService.createUser(req);
     }
 
-    // Kullanıcı login endpoint
+    // Kullanıcı login endpoint (REST)
     @PostMapping("/login")
     public String login(@RequestBody CreateUserRequest req) {
         boolean success = userService.authenticate(req.getEmail(), req.getPassword());
         return success ? "Login successful" : "Invalid credentials";
+    }
+
+    // Tüm kullanıcıları listeleme (REST)
+    @GetMapping
+    public List<User> getAllUsers() {
+        return userService.getAllUsers();
     }
 }
